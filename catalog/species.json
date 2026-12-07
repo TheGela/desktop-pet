@@ -1,0 +1,402 @@
+{
+  "_help": "Species and prompts for pets made in the app. The app uses the newest of its built-in copy and the one at its catalog URL (Info.plist DPCatalogURL), so species, prompts and the image model can change without an app update. Raise 'version' on every change; 'minAppVersion' keeps a catalog away from apps too old for it.",
+  "version": 5,
+  "minAppVersion": "1.10",
+  "image": {
+    "models": [
+      "gpt-image-2.6-sunburst",
+      "gpt-image-2"
+    ],
+    "size": "1536x1024",
+    "estimatedCostPerImage": {
+      "low": 0.05,
+      "medium": 0.09,
+      "high": 0.22
+    },
+    "pricePerMillionTokens": {
+      "textInput": 5,
+      "imageInput": 8,
+      "imageOutput": 30
+    },
+    "concurrency": 3
+  },
+  "species": [
+    {
+      "id": "cat",
+      "name": "Cat",
+      "emoji": "🐱",
+      "available": true,
+      "design": "I'm making an animated desktop pet for my Mac based on my {species} in the attached photos. First, let's design the character.\n\nDraw my pet as a cute game character. Match its real colors, fur pattern, markings, eye color and distinctive features{features}. It should be recognisably MY pet, not a generic {species}.\n\nShow the same character 3 times in one row, all the same size: (1) side view facing right, standing on all four paws; (2) front view, sitting; (3) three-quarter view, sitting.\n\nProportions: slim legs with small, narrow, neat paws, like a real {species}'s. Not chunky, wide or oversized paws.\n\nStyle: clean 2D pixel art, crisp square pixels, no anti-aliasing, no blur, 1-pixel dark outline, limited palette (about 24 colors), simple soft shading.\nBackground: one solid flat color, pure magenta #FF00FF, edge to edge. No shadow, no floor, no text.\nLandscape image (3:2).",
+      "referenceIntro": "The first image is the approved design of this character (side, front and three-quarter views).",
+      "referenceSheets": "The other images are finished sprite sheets of the same character ({names}). Match their design, colors, outline, pixel size and scale exactly.",
+      "rules": "Every sprite sheet must follow these SPRITE RULES:\n1. Landscape image, 3:2 (1536×1024).\n2. Exactly 4 poses of the character in ONE horizontal row, left to right in animation order. The animation loops, so pose 4 must lead smoothly back into pose 1.\n3. Wide, clear gaps of empty background between the poses. Poses never touch or overlap, and nothing is cut off at the edge of the image.\n4. Background: one solid flat color, pure magenta #FF00FF, edge to edge. No gradient, texture, floor line, ground shadow, glow, vignette or border.\n5. No text, numbers, labels, arrows, grid lines, boxes or watermarks.\n6. Exactly the same design, colors, markings and proportions as the approved character (slim legs, small narrow paws), at the SAME SCALE in every sheet. The HEAD sets the size: it is exactly the same size in every pose of every sheet. Standing on all fours the pet is just under 1/4 of the image height. Sitting, lying, curled up or stretched out it is NOT drawn bigger to fill the space: sitting up it is a little taller than standing, lying down it is lower, and the extra space stays empty background.\n7. The pet faces RIGHT (toward the right edge of the image) unless I say otherwise.\n8. All 4 poses stand on the same invisible ground line. The pet animates in place: legs, head and tail move, but it does not travel across the image.\n9. Same art style as the approved design: crisp pixel art, no anti-aliasing, 1-pixel dark outline.",
+      "sets": [
+        {
+          "id": "basics",
+          "title": "The basics",
+          "required": true,
+          "detail": "Standing, walking, sitting, sleeping, being picked up and dropped"
+        },
+        {
+          "id": "moods",
+          "title": "Moods",
+          "detail": "Purring when petted, grumpy, hungry, yawning, stretching, sitting like a loaf, washing, showing off its bottom, rolling on its back, making biscuits, asking for attention, bonking the screen till it cracks"
+        },
+        {
+          "id": "play",
+          "title": "Ribbon and jumping",
+          "detail": "Chasing the ribbon, running, jumping onto windows"
+        },
+        {
+          "id": "hairtie",
+          "title": "Hair tie game",
+          "detail": "Stalks, pounces on and carries off the hair tie you throw"
+        },
+        {
+          "id": "food",
+          "title": "Feeding",
+          "detail": "Eating from its own food bowl"
+        },
+        {
+          "id": "baking",
+          "title": "Baking",
+          "detail": "Kneads real dough in a chef's hat and bakes biscuits in a little oven"
+        },
+        {
+          "id": "screen",
+          "title": "Up and down the screen",
+          "detail": "Seen from behind and from the front, for Whole Screen mode"
+        }
+      ],
+      "sheets": [
+        {
+          "name": "idle",
+          "title": "Standing",
+          "set": "basics",
+          "prompt": "IDLE: standing on all four paws, relaxed, facing right.\nPose 1: neutral. Pose 2: tail curls up a little. Pose 3: slow blink, eyes closed. Pose 4: one ear twitches, tail back down."
+        },
+        {
+          "name": "walk",
+          "title": "Walking",
+          "set": "basics",
+          "prompt": "WALK: a looping 4-pose walk cycle in pure side profile, facing right, walking in place.\nPose 1: near front leg and far back leg reaching forward. Pose 2: legs passing under the body, body slightly higher. Pose 3: far front leg and near back leg reaching forward. Pose 4: legs passing again, body slightly higher. Relaxed tail, small head bob."
+        },
+        {
+          "name": "sit",
+          "title": "Sitting",
+          "set": "basics",
+          "prompt": "SIT: sitting upright, three-quarter view facing right, front paws together, tail wrapped around the paws.\nPose 1: neutral. Pose 2: the tip of the tail flicks. Pose 3: slow blink. Pose 4: looks slightly up."
+        },
+        {
+          "name": "sleep",
+          "title": "Sleeping",
+          "set": "basics",
+          "prompt": "SLEEP: curled up in a ball on the ground, eyes closed, tail wrapped around the body, head resting, facing right.\nThe 4 poses show slow breathing: the body gets slightly bigger, then smaller. In this sheet ONLY, a few small pixel-art \"z\" letters may float up above the head."
+        },
+        {
+          "name": "drag",
+          "title": "Picked up",
+          "set": "basics",
+          "prompt": "DRAG: the pet is held up by the scruff of its neck by an invisible hand. Do NOT draw the hand. Its body hangs straight down below the neck, front paws limp, back legs dangling, tail hanging, slightly grumpy face.\nPoses: swinging gently. Tilted left, centre, tilted right, centre. The pet is vertical here, so it's taller than in the other sheets. Keep the same scale (same head size)."
+        },
+        {
+          "name": "fall",
+          "title": "Falling",
+          "set": "basics",
+          "prompt": "FALL: falling through the air after being dropped, side view facing right. All four legs spread out, ears back, tail straight up, wide surprised eyes. Each pose flails the legs and tail slightly differently."
+        },
+        {
+          "name": "happy",
+          "title": "Purring",
+          "set": "moods",
+          "prompt": "HAPPY: being petted and loving it. Sitting, eyes closed in a happy smile, purring. In this sheet ONLY, small pixel-art hearts may float above the head.\nPoses: leans up into the petting, eyes closed, a heart rises, back to neutral."
+        },
+        {
+          "name": "angry",
+          "title": "Grumpy",
+          "set": "moods",
+          "prompt": "ANGRY: a furious cat in side profile facing right. Standing on stiff, straight legs, back arched high. All the fur is puffed up and bristling along the back, and the tail is a huge puffed-up bottle brush standing straight up. Ears flat back, eyes narrowed, mouth open in a hiss.\nPose 1: arched, tail straight up, hissing. Pose 2: puffs up even bigger, fur spikier. Pose 3: tail bristling and lashing slightly to one side. Pose 4: like pose 1 but mouth closed in a glare. Same size as the walking pet: puffed fur, not a bigger cat."
+        },
+        {
+          "name": "hungry",
+          "title": "Hungry",
+          "set": "moods",
+          "prompt": "HUNGRY: lying on its back, seen from above, belly up, all four paws up in the air, looking at the viewer with big pleading eyes, begging for food. It rolls from side to side.\nPose 1: rolled over to the left. Pose 2: flat on its back, mouth open in a meow. Pose 3: rolled over to the right. Pose 4: flat on its back again, paws curled. The head is the same size as in the other sheets: don't zoom in."
+        },
+        {
+          "name": "yawn",
+          "title": "Yawning",
+          "set": "moods",
+          "prompt": "YAWN: sitting, sleepy. This does not loop. Pose 1: neutral. Pose 2: mouth starts to open. Pose 3: huge yawn, eyes squeezed shut. Pose 4: sleepy, eyes half closed."
+        },
+        {
+          "name": "stretch",
+          "title": "Stretching",
+          "set": "moods",
+          "prompt": "STRETCH: the big, satisfying full-body cat stretch, side view facing right. This does not loop: it plays once, from pose 1 to pose 4. The back paws stay in the same place in every pose; the front paws reach forward. Stretched out it is NOT drawn bigger: same head size as in the walk sheet.\nPose 1: standing on all four paws, starting to reach forward with both front legs, eyes closing. Pose 2: the classic deep stretch: both front legs stretched straight out along the floor in front of it, chest and chin down low near the floor, bottom and tail held high up in the air, back curved down, eyes squeezed shut. Pose 3: the same deep stretch at its fullest, mouth wide open in a big yawn, the toes of the front paws spread wide. Pose 4: rocking forward onto its front legs, head up, one back leg stretched straight out behind it with the toes spread, tail up, eyes half open and content."
+        },
+        {
+          "name": "loaf",
+          "title": "Sitting like a loaf",
+          "set": "moods",
+          "prompt": "LOAF, SITTING LIKE A LOAF OF BREAD: the cosy \"cat loaf\" pose, three-quarter view facing right like SIT. It lies low with its chest and tummy resting on the floor and all four paws tucked in underneath, so NO legs or paws show: the body is one compact, rounded block, like a loaf of bread or a little bucket. The tail is tucked along its side. The head is held up, looking ahead, calm and content, the chest fur fluffed out in front. Lying low it is NOT drawn bigger: same head size as in the walk sheet, and the top of its back is lower than when it stands.\nPose 1: settled, eyes open, looking calmly ahead. Pose 2: slow blink, eyes half closed. Pose 3: eyes closed, content, the ears relaxed. Pose 4: eyes half open again, one ear twitches."
+        },
+        {
+          "name": "groom",
+          "title": "Washing its face",
+          "set": "moods",
+          "prompt": "GROOM: sitting and grooming. Pose 1: licks a raised front paw. Pose 2: tongue out, still licking. Pose 3: wipes the paw over its ear and face. Pose 4: paw back down, content."
+        },
+        {
+          "name": "clean1",
+          "title": "Washing its bottom",
+          "set": "moods",
+          "prompt": "CLEAN 1, WASHING ITS BOTTOM: the classic, slightly silly way a cat washes its rear end. Side view facing right: it sits on its bottom with one back leg kicked straight up in the air beside its head, and bends its head down to wash the fur under its tail and along that leg. Cute and funny, never crude: the raised leg and the tail hide everything, nothing is shown in detail. Sitting it is NOT drawn bigger: same head size as in the walk sheet.\nPose 1: sitting, the near back leg swung straight up, head turning down toward its tummy. Pose 2: head down low between its legs, licking, eyes closed, the tip of the tongue showing. Pose 3: head a little further along the raised leg, still licking, ears relaxed. Pose 4: frozen mid-wash with the leg still up, looking straight out at the viewer with wide eyes and the tongue still out, caught in the act."
+        },
+        {
+          "name": "clean2",
+          "title": "Washing its fur",
+          "set": "moods",
+          "prompt": "CLEAN 2, WASHING ITS FUR: sitting, side view facing right, twisting its head round to lick the fur on its shoulder, side and back with long strokes of the tongue. Relaxed, eyes mostly closed, tail curled around its front paws. Sitting it is NOT drawn bigger: same head size as in the walk sheet.\nPose 1: sitting, head turned back over its shoulder toward its side. Pose 2: licking its side, eyes closed, tongue out, a little tuft of fur sticking up where it licked. Pose 3: head further round, licking along its back, tongue out. Pose 4: head lifted a little between licks, the tip of the tongue showing, eyes half open."
+        },
+        {
+          "name": "clean3",
+          "title": "Washing its paws",
+          "set": "moods",
+          "prompt": "CLEAN 3, WASHING ITS PAWS: sitting up tall, side view facing right, head bowed down to one front paw that it holds up in front of its chest, licking the pink paw pads and between the toes with long strokes of the tongue. Eyes closed, ears relaxed, tail lying along the ground behind it. It only washes the paw: it does not wipe its face. Sitting it is NOT drawn bigger: same head size as in the walk sheet.\nPose 1: sitting tall, the near front paw lifted up to its chin, head bowing down to it. Pose 2: licking the paw pads, tongue out, eyes closed. Pose 3: head tilted, licking between the toes, the toes spread a little. Pose 4: a short pause, the tongue tip showing, the paw still held up, ready to lick again."
+        },
+        {
+          "name": "bottom",
+          "title": "Showing its bottom",
+          "set": "moods",
+          "prompt": "SHOW BOTTOM, SEEN FROM BEHIND (like WALK UP, not facing right): the classic cheeky cartoon cat pose. The cat stands with its back to the viewer, tail held straight up like a flagpole, showing off its round, fluffy bottom and the fluffy fur \"trousers\" on the backs of its hind legs. Under the tail there is just a tiny cartoon \"x\" mark, drawn with two short dark lines, and NOTHING else below it: no other shapes or bumps, only smooth fur. Its head peeks round past its hip to look back at the viewer. Cute and funny, never crude. Same head size as in the walk sheet.\nPose 1: back to the viewer on all four paws, tail straight up, the little \"x\" under it, head peeking round on the right side, looking back with a smug, half-closed-eye look. Pose 2: hips sway to one side as a back leg steps, the tail tip curls over. Pose 3: hips sway to the other side as the other back leg steps, tail straight up again. Pose 4: the tail tip flicks, still peeking round with the same smug look.",
+          "references": [
+            "walk_up"
+          ]
+        },
+        {
+          "name": "lying_play",
+          "title": "Tummy play",
+          "set": "moods",
+          "prompt": "PLAYFUL LYING: lying flat on its STOMACH (belly down, NOT on its back), side view facing right, in a playful mood: ears forward, big bright eyes, tail swishing. Lying down it is long and low, not bigger: same head size as in the walk sheet.\nPose 1: lying on its belly, front paws stretched out in front, chin up, tail swishing to one side. Pose 2: one front paw raised, batting at the air in front of its face. Pose 3: both front paws up, batting, head tilted, mouth open happily. Pose 4: back down on its belly, paws tucked in, tail swishing to the other side.\nNo toy or object in the picture."
+        },
+        {
+          "name": "roll",
+          "title": "Rolling around",
+          "set": "moods",
+          "prompt": "ROLL: rolling around on its back, happy and silly, in SIDE VIEW: we see the pet from the side, lying on the invisible ground line the way a cat lies on a floor, NOT seen from above. Its back rests along the ground line, its head is at the right end, and it wriggles from side to side with its paws in the air. Lying down it is long and low, NOT drawn bigger: the same head size as in the walk sheet and the LYING PLAY sheet. The animation loops, rolling back and forth.\nPose 1: lying on its back, belly up, all four paws loosely up in the air, its head tipped back, looking at the viewer upside down with happy half-closed eyes. Pose 2: rolled onto its side toward the viewer, belly and the insides of its legs showing, front paws curled up near its chin, tail swishing. Pose 3: on its back again, back wiggling, paws batting at the air, mouth open in a happy little meow. Pose 4: rolled onto its other side, its back toward the viewer, head turned to look at the viewer over its shoulder, tail curled.\nIts body always rests on the ground line: nothing floats, and it never stands up. No toy, blanket or object.",
+          "references": [
+            "lying_play"
+          ]
+        },
+        {
+          "name": "knead",
+          "title": "Making biscuits",
+          "set": "moods",
+          "prompt": "MAKING BISCUITS: the classic happy-cat kneading. Side view facing right, the pet sits low on the ground line, its front paws on the ground in front of it, kneading the ground as if it were soft dough, the way happy cats do: eyes closed in bliss, purring, ears relaxed, tail curled around its feet. Only the front paws and shoulders move; the rest stays put. Sitting it is NOT drawn bigger: the same head size as in the walk sheet and the SIT sheet. The animation loops.\nPose 1: the near front paw pushes down, its toes spread wide; the far front paw is lifted a little. Pose 2: both front paws down, the near one pressing, the body leaning slightly forward. Pose 3: the far front paw pushes down, its toes spread wide; the near front paw is lifted a little. Pose 4: both front paws down, the far one pressing, a contented little smile.\nNo blanket or object: it kneads the ground line itself.",
+          "references": [
+            "sit"
+          ]
+        },
+        {
+          "name": "bonk",
+          "title": "Head bonk",
+          "set": "moods",
+          "prompt": "HEAD BONK, FRONT VIEW: the pet sits FACING THE VIEWER, as if it is right behind the glass of a window, and bumps its forehead against the glass to ask for attention. A symmetrical front view: we see its face, chest and both front paws. Same head size as in the other sheets.\nPose 1: sitting, looking straight at the viewer with soft, wanting eyes, ears up. Pose 2: leaning in toward the viewer, head lowered, forehead forward, eyes closing. Pose 3: BONK: forehead pressed against the glass, eyes shut tight, ears tilted back, the top of the head slightly flattened where it touches the glass. Pose 4: leaning back, slow happy blink, chin up, leading back into pose 1.\nDo not draw the glass."
+        },
+        {
+          "name": "bonk2",
+          "title": "Big bonk",
+          "set": "moods",
+          "prompt": "BONK 2, THE BIG BONK, FRONT VIEW: a funny cartoon moment. Like in HEAD BONK, the pet sits FACING THE VIEWER, as if right behind the glass of the screen, but this time it bonks the glass so hard that its face gets squashed flat against it. A symmetrical front view: we see its face, chest and both front paws. This does not loop: it plays once, from pose 1 to pose 4. Same head size as in HEAD BONK: a squashed face is wider and flatter, never bigger.\nPose 1, WIND-UP: sitting up, leaning back, chin tucked in, eyes narrowed with a determined, mischievous little smile, ears forward: about to go for it.\nPose 2, LUNGE: leaning far forward toward the viewer, head first, eyes squeezed shut, ears swept back flat, front paws lifting off the ground and reaching forward.\nPose 3, SMOOSH (the funniest pose): the face pressed flat against the glass, like a cat squashed against a window. The nose is pushed flat into a wide pink smudge, the cheeks and whisker pads are squished out wide to the sides, the whiskers are bent flat outward, the eyes are squeezed into two tight curved lines, and the mouth is squashed open in a crooked line showing two little fangs. Both front paws are pressed flat on the glass on either side of the face, the pink toe beans spread out and squashed. The fur that touches the glass is flattened, so the face clearly looks pressed against an invisible flat surface.\nPose 4, DAZED: sitting back down, a little wobbly, head tilted to one side, both eyes turned into little dizzy spirals, the tip of the tongue sticking out, three tiny yellow stars circling just above its head.\nDo not draw the glass, a crack, a window frame or motion lines: the app draws the crack.",
+          "references": [
+            "bonk"
+          ]
+        },
+        {
+          "name": "crack",
+          "title": "Screen crack",
+          "set": "moods",
+          "prompt": "Same art style as the pet (crisp pixel art, no anti-aliasing, the same chunky pixel size as the pet sheets). Flat #FF00FF background edge to edge, no text, no shadow, landscape 3:2. No pet in this image.\nCRACK: a small cartoon crack in a pane of glass, right where the pet's face hit it, seen straight on (the glass is the screen). Draw ONLY the cracks. The glass itself is invisible, so between the crack lines there is just the flat magenta background: no glass tint, no grey or blue fill, no window frame, no shards falling.\nEach crack: a small crushed white star in the middle; from it 6 to 8 jagged crack lines zig-zag outward in all directions, of different lengths, a few with short branches; one or two broken rings of crack lines around the middle connect them, like a little spider web. The crack lines are bright white, 2 pixels wide, with a 1-pixel dark grey outline, so they show on both light and dark backgrounds. Add 2 or 3 tiny white sparkle glints along the lines.\nDraw 4 DIFFERENT cracks of this kind in one row, with wide gaps between them. Each is roughly round, a little wider than the pet's head, and all 4 are about the same size. Each is a little different (different line lengths, angles and branches), so the app can show a different one each time. All the lines of one crack join up through the middle. Draw them large and clear: the app sizes the crack to fit the pet.",
+          "rules": false
+        },
+        {
+          "name": "paw",
+          "title": "Paw tap",
+          "set": "moods",
+          "prompt": "PAW TAP, FRONT VIEW: the pet sits FACING THE VIEWER, as if it is right behind the glass of a window, and taps on the glass with one front paw, asking for something. A symmetrical front view. Same head size as in the other sheets.\nPose 1: sitting, looking straight at the viewer with big pleading eyes. Pose 2: one front paw raised toward the viewer, its pink paw pad and toe beans showing. Pose 3: the paw pressed flat against the glass, pad and toe beans spread out and slightly squashed, mouth open in a small meow. Pose 4: the paw pulled back a little, ready to tap again, head tilted.\nDo not draw the glass."
+        },
+        {
+          "name": "playful",
+          "title": "Ribbon",
+          "set": "play",
+          "prompt": "PLAYFUL: playing with a short floating ribbon. In EVERY pose, the same small ribbon (one bright solid color, blue, never pink or magenta; about as long as the pet's head is wide) flutters in the air above and in front of the pet's head.\nIMPORTANT: the ribbon never touches the pet. Always leave a clear gap of background between the ribbon and the pet, including its raised paws.\nPose 1: sitting, looking up at the ribbon. Pose 2: sitting, one front paw raised, swatting at it. Pose 3: leaping up toward it, front paws reaching. Pose 4: up on the hind legs, batting at it, mouth open happily."
+        },
+        {
+          "name": "tease",
+          "title": "Teased",
+          "set": "play",
+          "prompt": "TEASE: someone is holding a toy just out of reach in front of the pet and pretending to throw it. The pet is excited and in a light hunting mood, side profile facing right: a half-crouch (not flat on the ground), front end low, back end a little raised, weight on its back legs, ready to spring. Head up, eyes wide with big black pupils, ears pricked forward, all its attention on something in front of it at head height. Tail low, the tip twitching.\nPose 1: half-crouch, staring ahead. Pose 2: head jerks a little forward and up, as if the toy just moved, front paws shifting. Pose 3: back end wiggles, ready to pounce, tail tip flicks up. Pose 4: back to pose 1, still staring.\nNo toy or object in the picture."
+        },
+        {
+          "name": "tease_up",
+          "title": "Teased from above",
+          "set": "play",
+          "prompt": "TEASE UP: the same excited, lightly hunting pet, now watching a toy held up high ABOVE and a little in front of it. Sitting up on its haunches, side profile facing right, head tipped back looking up, eyes wide with big black pupils, ears forward, tail swishing along the ground. Same head size as in the walk sheet.\nPose 1: looking up at the toy. Pose 2: head follows it a little higher, mouth slightly open, chattering. Pose 3: one front paw lifts, ready to swat upward. Pose 4: paw back down, still looking up.\nNo toy or object in the picture."
+        },
+        {
+          "name": "leap",
+          "title": "Leaping",
+          "set": "play",
+          "prompt": "LEAP: a playful leap after a toy, side profile facing right, going UP AND FORWARD AT THE SAME TIME in a long, low arc, like a cat bounding after something. This plays ONCE, it does not loop. The body tilts along the arc: angled up and forward on the way up, level at the top, angled down and forward on the way down. Draw the 4 poses side by side at the same height (the app moves the pet along the arc and lifts it into the air itself), so the tilt of the body is what shows the arc. Stretched out it is long, not bigger: same head size as in the walk sheet.\nPose 1: push-off: back legs pushing hard against the ground, the whole body angled about 30° up and forward, front legs lifting off. Pose 2: rising: fully stretched out, body angled up and forward, front paws reaching far ahead and a little up, back legs trailing, tail out straight behind. Pose 3: top of the arc: body level, front paws forward batting at something in the air in front of its face, eyes wide, mouth open, ears forward. Pose 4: coming down: body angled down and forward, front legs reaching down and ahead to land, back legs tucked up behind, tail up for balance.\nNo toy or object in the picture."
+        },
+        {
+          "name": "jump_up",
+          "title": "Jumping up",
+          "set": "play",
+          "prompt": "JUMP UP: a high jump at a toy held up above and a little ahead of the pet, side profile facing right, going UP AND FORWARD AT THE SAME TIME in a steep arc, not straight up. This plays ONCE, it does not loop. The body tilts along the arc: angled steeply up and forward on the way up, upright at the top, angled down and forward on the way down. Draw the 4 poses side by side at the same height (the app moves the pet along the arc and lifts it into the air itself). Stretched up it is tall, not bigger: same head size as in the walk sheet.\nPose 1: crouched low, looking up and ahead, back legs bunched, ready to spring. Pose 2: springing up and forward, body stretched out at a steep angle (about 60°), both front legs reaching up and ahead over its head, back legs pushing off behind. Pose 3: top of the jump: body upright, both front paws high above its head, paws open, swatting at something above and in front of it, head tipped back, mouth open. Pose 4: coming down: body angled down and forward, front paws reaching down and ahead to land, back legs tucked under, tail swinging for balance.\nNo toy or object in the picture."
+        },
+        {
+          "name": "run",
+          "title": "Running",
+          "set": "play",
+          "prompt": "RUN: a looping 4-pose gallop in side profile facing right, running in place. Pose 1: body stretched, front legs reaching forward, back legs pushing back. Pose 2: legs gathering under the body. Pose 3: body bunched up, all paws close together. Pose 4: legs pushing out again. Ears back, tail streaming behind."
+        },
+        {
+          "name": "jump",
+          "title": "Jumping",
+          "set": "play",
+          "prompt": "JUMP: jumping up onto something, side view facing right, going UP AND FORWARD at the same time in a diagonal arc, the body tilted along it. This does not loop. Pose 1: crouched, ready to spring. Pose 2: launch, body stretched up and forward at about 45°, front legs reaching up and ahead. Pose 3: in the air with legs tucked under. Pose 4: front legs reaching forward, about to land."
+        },
+        {
+          "name": "land",
+          "title": "Landing",
+          "set": "play",
+          "prompt": "LAND: landing after a fall, side view facing right. This does not loop. Pose 1: front paws touch down. Pose 2: squashed low from the impact. Pose 3: rising. Pose 4: standing normally, the same as idle pose 1."
+        },
+        {
+          "name": "stalk",
+          "title": "Stalking",
+          "set": "hairtie",
+          "prompt": "STALK: a looping 4-pose creeping walk in side profile facing right, walking in place, sneaking up on prey. The body is very low, belly almost touching the ground, shoulders up, head low and stretched forward, ears pointed forward, eyes very big and round with large black pupils, tail held low and straight, close to the ground.\nPose 1: near front paw reaching forward slowly. Pose 2: legs passing, body low. Pose 3: far front paw reaching forward. Pose 4: legs passing. Small, careful steps.\nNo toy or object in the picture."
+        },
+        {
+          "name": "hunt",
+          "title": "Crouching",
+          "set": "hairtie",
+          "prompt": "HUNT: crouched flat in side profile facing right, completely focused on something on the ground in front of it, about to pounce. Belly on the ground, front paws close together under the chin, back legs gathered under the body, ears forward, eyes huge with big black pupils, tail low and straight along the ground behind it.\nPose 1: frozen still, staring. Pose 2: only the tip of the tail twitches up. Pose 3: back end raised a little, wiggling to the left. Pose 4: back end wiggling to the right.\nNo toy or object in the picture."
+        },
+        {
+          "name": "lunge",
+          "title": "Pouncing",
+          "set": "hairtie",
+          "prompt": "LUNGE: a pounce in side profile facing right. This plays ONCE, it does not loop. The pet springs forward from a crouch and pins something on the ground with its front paws. It stays in place in the image (the app moves it forward). Stretched out it is long, not bigger: same head size.\nPose 1: crouched low, back legs bunched, about to spring. Pose 2: launching, body stretching forward and up, front legs reaching. Pose 3: in the air, fully stretched, front paws reaching down and forward. Pose 4: landed, both front paws pressed together on the ground in front of it, head down looking at them, back end up.\nDo NOT draw any toy. The app draws it under the paws."
+        },
+        {
+          "name": "toss",
+          "title": "Tossing",
+          "set": "hairtie",
+          "prompt": "TOSS: side profile facing right. This plays ONCE, it does not loop. The pet flicks a small toy up into the air with a front paw and watches it fly.\nPose 1: crouched over the spot right in front of its front paws, head down. Pose 2: scooping one front paw under that spot and flicking it upward. Pose 3: rearing up on its hind legs, both front paws up, looking up excitedly. Pose 4: back down on all fours, head tilted up, watching something above and in front of it.\nDo NOT draw the toy. The app draws it flying."
+        },
+        {
+          "name": "pickup",
+          "title": "Picking up",
+          "set": "hairtie",
+          "prompt": "PICK UP: side profile facing right. This plays ONCE, it does not loop. The pet picks up a bright red hair tie (a small elastic hair band: a plain ring, about half as wide as the pet's head) from the ground with its mouth.\nPose 1: standing, head lowered, sniffing the ground right in front of its front paws. Pose 2: head down, mouth open. Pose 3: head down, mouth closed, the bright red hair tie held in its teeth, dangling. Pose 4: head back up, proudly holding the hair tie in its mouth.\nIn poses 1 and 2 do NOT draw the hair tie (the app draws it on the ground). In poses 3 and 4 it is in the mouth.",
+          "references": [
+            "carry"
+          ]
+        },
+        {
+          "name": "carry",
+          "title": "Carrying",
+          "set": "hairtie",
+          "prompt": "CARRY: a looping 4-pose walk cycle in side profile facing right, walking in place, the same as the WALK sheet but proudly carrying the bright red hair tie in its mouth. Head held high, the hair tie dangling from its teeth and swinging a little with each step, tail up.\nPose 1: near front leg and far back leg forward. Pose 2: legs passing. Pose 3: far front leg and near back leg forward. Pose 4: legs passing.\nThe hair tie is exactly the same in every pose: same bright red, same size (about half as wide as the pet's head)."
+        },
+        {
+          "name": "drop",
+          "title": "Dropping",
+          "set": "hairtie",
+          "prompt": "DROP: side profile facing right. This plays ONCE, it does not loop. The pet puts down the bright red hair tie it is carrying in its mouth.\nPose 1: standing, head up, the hair tie in its mouth. Pose 2: head lowered toward the ground, hair tie still in its mouth. Pose 3: head down, mouth opening, the hair tie just slipping out of its teeth. Pose 4: head coming back up, mouth closed, looking down at the spot in front of its paws.\nIn pose 4 do NOT draw the hair tie (the app draws it on the ground).",
+          "references": [
+            "carry"
+          ]
+        },
+        {
+          "name": "hairtie",
+          "title": "Hair tie",
+          "set": "hairtie",
+          "prompt": "Same art style as the pet (crisp pixel art, no anti-aliasing, 1-pixel dark outline). Flat #FF00FF background edge to edge, no text, no shadow, landscape 3:2. No pet in this image.\nHAIR TIE: just the bright red hair tie from the CARRY sheet on its own: a plain elastic hair band, a ring. Draw it 4 times in one row with wide gaps between them, as it tumbles through the air. Pose 1: lying flat on the floor, seen from slightly above, so it looks like a squashed oval. Pose 2: tilted. Pose 3: on its edge, a thin flat oval. Pose 4: tilted the other way. All 4 the same size and color. Draw it large and clear: the app scales it down to fit the pet.",
+          "rules": false,
+          "references": [
+            "carry"
+          ]
+        },
+        {
+          "name": "eat",
+          "title": "Eating",
+          "set": "food",
+          "prompt": "EAT: eating from a food bowl, side profile facing right. A looping 4-pose cycle.\nIn every pose, draw a STAND-IN BOWL on the floor right in front of the pet's front paws: a simple round food bowl shape seen from the side and a little from above (a short, wide bowl, its opening a flat oval on top), about one and a half times as wide as the pet's head, its rim about a third of the way up from the floor to the top of the pet's back. Fill the whole bowl shape with ONE flat solid color, pure cyan #00FFFF: no outline, no shading, no highlights, no food. Same size and same place in all 4 poses. It's a placeholder: the app swaps it for the real bowl.\nThe pet stands on all four paws behind the bowl, front legs straight, shoulders a little lower than the hips, and eats FROM the bowl: its head goes down over the bowl and its muzzle dips INTO it, behind the bowl's front rim, so the cyan rim hides its mouth and chin while its eyes, ears and the top of its head show above the rim. The head never goes down to the floor and never in front of the bowl. Eyes half closed, ears relaxed, tail low and relaxed.\nPose 1: head down, muzzle in the bowl, eating. Pose 2: head lifted a little, chin just above the rim, chewing, cheeks moving. Pose 3: head down in the bowl again, eating. Pose 4: head lifted a little above the rim, licking its lips, the tip of the tongue showing."
+        },
+        {
+          "name": "bowl",
+          "title": "Food bowl",
+          "set": "food",
+          "prompt": "Same art style as the pet (crisp pixel art, no anti-aliasing, 1-pixel dark outline). Flat #FF00FF background edge to edge, no text, no shadow, landscape 3:2. No pet in this image.\nFOOD BOWL: a round pet food bowl seen from the side and a little from above, so we see the front of the bowl and its opening as a flat oval on top: the same shape as the cyan stand-in bowl in the EAT sheet, now drawn for real. Light blue ceramic with a darker blue rim. Draw the same bowl 4 times in one row with wide gaps between them, getting emptier from left to right.\nPose 1: full, brown dry cat food (kibble) heaped up above the rim. Pose 2: half full, the food level with the rim. Pose 3: almost empty, a few pieces of kibble left at the bottom. Pose 4: empty, licked clean.\nAll 4 bowls exactly the same size, shape and color, on the same invisible ground line. Draw them large and clear: the app sizes the bowl to fit the pet.",
+          "rules": false
+        },
+        {
+          "name": "bake",
+          "title": "Baking: the dough",
+          "set": "baking",
+          "prompt": "BAKING, PART 1, THE DOUGH: the pet makes REAL biscuits, a funny cartoon moment. Side view facing right. It wears a small white chef's hat (a little puffy toque, no taller than its ears are long) and sits on the ground line behind a small, low wooden board lying flat on the ground right in front of its front paws, with a round ball of pale dough on it. It kneads the real dough with both front paws, exactly like a cat making biscuits, very proud and serious, the tip of its tongue poking out in concentration. A few little puffs of white flour. Sitting it is NOT drawn bigger: the same head size as in the walk sheet and the SIT sheet.\nKEEP IT COMPACT: the pet, the board and the dough together are NO WIDER than the walking pet in the walk sheet. The hat, the board and the dough are exactly the same size and in the same place in all 4 poses. The animation loops.\nPose 1: the near front paw pressing into the dough, squishing it down on that side. Pose 2: both front paws on the dough, a small puff of flour rising. Pose 3: the far front paw pressing into the dough, squishing it down on the other side. Pose 4: both front paws lifted a little, the dough round again, a sprinkle of flour in the air.\nNo table, no kitchen, no bowl, no rolling pin: only the pet, its hat, the board, the dough and the flour.",
+          "references": [
+            "sit"
+          ]
+        },
+        {
+          "name": "oven",
+          "title": "Baking: the oven",
+          "set": "baking",
+          "prompt": "BAKING, PART 2, THE OVEN: the same chef pet as in the BAKE sheet (the same small white chef's hat) and a small, cute toy-sized oven standing on the ground line right in front of it, to the right, close enough to touch. The oven is a little cube, its top level with the pet's shoulders when it sits, cream-colored, with a dark door that has a small window, and two little knobs on top. Sitting it is NOT drawn bigger: the same head size as in the walk sheet. This sheet does not loop: it plays once, from pose 1 to pose 4.\nKEEP IT COMPACT: the pet and the oven together are NO WIDER than the walking pet in the walk sheet. The oven is exactly the same size and in the same place in all 4 poses.\nPose 1: sitting up beside the oven, its door open (folded down), holding a small baking tray of raw, pale, round biscuits in its front paws, each biscuit with a little paw print pressed into it, about to slide the tray in. Pose 2: the tray is in and the door is closed; the oven window glows warm orange. The pet sits back, front paws together, looking at the oven expectantly. Pose 3: still waiting, leaning in close, its nose almost touching the glowing window, eyes huge and impatient, tail swishing. Pose 4: the door open again, the pet proudly holding the tray of baked golden-brown paw-print biscuits in front of its chest, little curls of steam rising from them, eyes closed in a big happy smile.\nNo text (no \"ding\"), no kitchen, no table: only the pet, its hat, the oven and the tray.",
+          "references": [
+            "bake"
+          ]
+        },
+        {
+          "name": "walk_up",
+          "title": "Walking away",
+          "set": "screen",
+          "prompt": "WALK UP: a looping 4-pose walk cycle seen from BEHIND. The pet walks away from the viewer, toward the top of the image, walking in place. We see its back, the back of its head and ears, and its raised tail.\nPose 1: left legs forward. Pose 2: legs passing. Pose 3: right legs forward. Pose 4: legs passing. Slight sway of the hips and tail."
+        },
+        {
+          "name": "walk_down",
+          "title": "Walking towards you",
+          "set": "screen",
+          "prompt": "WALK DOWN: a looping 4-pose walk cycle seen from the FRONT. The pet walks toward the viewer, walking in place, looking at us. We see its face, chest and front paws.\nPose 1: left front paw forward. Pose 2: paws passing. Pose 3: right front paw forward. Pose 4: paws passing. Small head bob."
+        }
+      ]
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "emoji": "🐶",
+      "available": false,
+      "note": "Coming soon"
+    },
+    {
+      "id": "hamster",
+      "name": "Hamster",
+      "emoji": "🐹",
+      "available": false,
+      "note": "Coming soon"
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "emoji": "🐍",
+      "available": false,
+      "note": "Coming soon"
+    }
+  ]
+}
