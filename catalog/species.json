@@ -1,7 +1,7 @@
 {
   "_help": "Species and prompts for pets made in the app. The app uses the newest of its built-in copy and the one at its catalog URL (Info.plist DPCatalogURL), so species, prompts and the image model can change without an app update. Raise 'version' on every change; 'minAppVersion' keeps a catalog away from apps too old for it.",
-  "version": 5,
-  "minAppVersion": "1.10",
+  "version": 6,
+  "minAppVersion": "1.11",
   "image": {
     "models": [
       "gpt-image-2.6-sunburst",
@@ -60,7 +60,7 @@
         {
           "id": "baking",
           "title": "Baking",
-          "detail": "Kneads real dough in a chef's hat and bakes biscuits in a little oven"
+          "detail": "Pulls in a little oven, kneads real dough in a chef's hat, bakes biscuits and serves you one (click to take it: chef's kiss!)"
         },
         {
           "id": "screen",
@@ -184,7 +184,7 @@
           "name": "roll",
           "title": "Rolling around",
           "set": "moods",
-          "prompt": "ROLL: rolling around on its back, happy and silly, in SIDE VIEW: we see the pet from the side, lying on the invisible ground line the way a cat lies on a floor, NOT seen from above. Its back rests along the ground line, its head is at the right end, and it wriggles from side to side with its paws in the air. Lying down it is long and low, NOT drawn bigger: the same head size as in the walk sheet and the LYING PLAY sheet. The animation loops, rolling back and forth.\nPose 1: lying on its back, belly up, all four paws loosely up in the air, its head tipped back, looking at the viewer upside down with happy half-closed eyes. Pose 2: rolled onto its side toward the viewer, belly and the insides of its legs showing, front paws curled up near its chin, tail swishing. Pose 3: on its back again, back wiggling, paws batting at the air, mouth open in a happy little meow. Pose 4: rolled onto its other side, its back toward the viewer, head turned to look at the viewer over its shoulder, tail curled.\nIts body always rests on the ground line: nothing floats, and it never stands up. No toy, blanket or object.",
+          "prompt": "ROLL: rolling around on its back, happy and silly, in SIDE VIEW: we see the pet from the side, lying on the invisible ground line the way a cat lies on a floor, NOT seen from above. Its back rests along the ground line, its head is at the right end, and it wriggles from side to side with its paws in the air. Lying down it is long and low, NOT drawn bigger: the same head size as in the walk sheet and the LYING PLAY sheet. The animation loops, rolling back and forth.\nPose 1: lying on its back, belly up, all four paws loosely up in the air, its head tipped back, looking at the viewer upside down, its eyes clearly OPEN (round and bright, as in the walk sheet). Pose 2: rolled onto its side toward the viewer, belly and the insides of its legs showing, front paws curled up near its chin, tail swishing. Pose 3: on its back again, back wiggling, paws batting at the air, mouth open in a happy little meow. Pose 4: rolled onto its other side, its back toward the viewer, head turned to look at the viewer over its shoulder, tail curled.\nIts eyes are clearly open in all 4 poses: round and bright with dark pupils, as in the walk sheet, never half closed, with no line across them. Its body always rests on the ground line: nothing floats, and it never stands up. No toy, blanket or object.",
           "references": [
             "lying_play"
           ]
@@ -355,11 +355,88 @@
           ]
         },
         {
-          "name": "oven",
-          "title": "Baking: the oven",
+          "name": "oven_box",
+          "title": "Baking: the oven itself",
           "set": "baking",
-          "prompt": "BAKING, PART 2, THE OVEN: the same chef pet as in the BAKE sheet (the same small white chef's hat) and a small, cute toy-sized oven standing on the ground line right in front of it, to the right, close enough to touch. The oven is a little cube, its top level with the pet's shoulders when it sits, cream-colored, with a dark door that has a small window, and two little knobs on top. Sitting it is NOT drawn bigger: the same head size as in the walk sheet. This sheet does not loop: it plays once, from pose 1 to pose 4.\nKEEP IT COMPACT: the pet and the oven together are NO WIDER than the walking pet in the walk sheet. The oven is exactly the same size and in the same place in all 4 poses.\nPose 1: sitting up beside the oven, its door open (folded down), holding a small baking tray of raw, pale, round biscuits in its front paws, each biscuit with a little paw print pressed into it, about to slide the tray in. Pose 2: the tray is in and the door is closed; the oven window glows warm orange. The pet sits back, front paws together, looking at the oven expectantly. Pose 3: still waiting, leaning in close, its nose almost touching the glowing window, eyes huge and impatient, tail swishing. Pose 4: the door open again, the pet proudly holding the tray of baked golden-brown paw-print biscuits in front of its chest, little curls of steam rising from them, eyes closed in a big happy smile.\nNo text (no \"ding\"), no kitchen, no table: only the pet, its hat, the oven and the tray.",
+          "prompt": "Same art style as the pet (crisp pixel art, no anti-aliasing, 1-pixel dark outline). Flat #FF00FF background edge to edge, no text, no shadow, landscape 3:2. No pet in this image.\nOVEN BOX: a small, cute toy-sized oven, seen from the front: a little cube about as wide as it is tall, cream-colored, with a dark door on its front that has a small window, two little knobs on top and four tiny feet. Draw the same oven 4 times in one row with wide gaps between them; only the door and the window change.\nDrawing 1: door closed, window dark. Drawing 2: door open, the inside dark with a little rack, empty. Drawing 3: door closed, the window glowing warm orange, the shapes of little round biscuits visible inside. Drawing 4: door open, little curls of white steam rising straight up out of it.\nThe open door folds straight down in front of the oven, toward the viewer, and stays NO WIDER than the oven: nothing sticks out past the oven's left or right side in any drawing.\nAll 4 ovens exactly the same size, shape and color, on the same invisible ground line. Draw them large and clear: the app sizes the oven to fit the pet. No pet, no tray, no table, no kitchen.",
+          "rules": false
+        },
+        {
+          "name": "biscuits",
+          "title": "Baking: the biscuits",
+          "set": "baking",
+          "prompt": "Same art style as the pet (crisp pixel art, no anti-aliasing, 1-pixel dark outline). Flat #FF00FF background edge to edge, no text, no shadow, landscape 3:2. No pet in this image.\nBISCUITS: a small dark baking tray of golden-brown round biscuits, each with a little paw print pressed into it, lying flat on the ground, seen from the side and a little from above. Draw the same tray 4 times in one row with wide gaps between them, getting emptier from left to right.\nDrawing 1: full, six biscuits, little curls of steam rising. Drawing 2: four biscuits. Drawing 3: two biscuits. Drawing 4: empty, just a few crumbs.\nAll 4 trays exactly the same size, shape and color, on the same invisible ground line. Draw them large and clear: the app sizes the tray to fit the pet. No pet, no plate, no table.",
+          "rules": false
+        },
+        {
+          "name": "chef_hat",
+          "title": "Baking: chef's hat on",
+          "set": "baking",
+          "prompt": "CHEF HAT: the pet puts on its little chef's hat, the same small white puffy toque as in the BAKE sheet (no taller than its ears are long). Side view facing right, sitting on the ground line. Sitting it is NOT drawn bigger: the same head size as in the walk sheet and the SIT sheet. It plays once, from pose 1 to pose 4.\nPose 1: sitting, no hat on its head, holding the hat in both front paws in front of its chest, looking at it happily. Pose 2: lifting the hat up above its head with both front paws. Pose 3: setting the hat down on top of its head, between its ears, paws still on it. Pose 4: the hat on its head, paws down, sitting up proud and ready, chest out, a determined little smile.\nNo board, no dough, no oven: only the pet and its hat.",
           "references": [
+            "sit",
+            "bake"
+          ]
+        },
+        {
+          "name": "pull",
+          "title": "Baking: pulling in the oven",
+          "set": "baking",
+          "prompt": "PULL: the pet drags a heavy little oven. Side view facing right, NO hat. In every pose, draw a STAND-IN OVEN: a plain upright rectangle standing on the ground line, its top level with the pet's shoulders when it sits, about as wide as it is tall, filled with ONE flat solid color, pure cyan #00FFFF: no outline, no shading, no highlights, no door, no knobs. It's a placeholder: the app swaps it for the real oven. It stands right in front of the pet (to its right), touching its front paws, exactly the same size and in the same place in all 4 poses.\nThe pet grips the near (left) side of the stand-in with both front paws, leans back with all its weight, hind legs braced, and walks BACKWARDS (to the left), pulling. Determined, straining face, ears back, tail out for balance. The same head size as in the walk sheet and the SIT sheet. A looping 4-pose cycle of backward steps: the hind legs take the steps while the front paws stay on the stand-in.\nPose 1: leaning far back, near hind leg stepping back. Pose 2: both hind feet down, pulling hard, eyes squeezed shut. Pose 3: leaning back, far hind leg stepping back. Pose 4: both hind feet down, a little puff of effort.\nThe paws may overlap the stand-in; draw nothing else on top of it.",
+          "references": [
+            "sit"
+          ]
+        },
+        {
+          "name": "carry_tray",
+          "title": "Baking: carrying the tray",
+          "set": "baking",
+          "prompt": "CARRY TRAY: wearing the same small chef's hat as in the BAKE sheet, the pet walks UPRIGHT on its hind legs like a proud little waiter, carefully holding a small dark baking tray of raw, pale, round biscuits (each with a little paw print pressed in) level in front of its chest with both front paws. Side view facing right. Upright it is taller, but NOT bigger: the head is the same size as in the walk sheet and the SIT sheet. A looping 4-pose walk cycle in place, small careful steps, the tray steady.\nPose 1: near hind leg forward. Pose 2: legs together, body up. Pose 3: far hind leg forward. Pose 4: legs together, the tip of its tongue poking out in concentration.",
+          "references": [
+            "sit",
+            "bake"
+          ]
+        },
+        {
+          "name": "oven_in",
+          "title": "Baking: into the oven",
+          "set": "baking",
+          "prompt": "OVEN IN: wearing the same small chef's hat as in the BAKE sheet, the pet puts the biscuits in the oven. Side view facing right. In every pose, draw a STAND-IN OVEN: a plain upright rectangle standing on the ground line, its top level with the pet's shoulders when it sits, about as wide as it is tall, filled with ONE flat solid color, pure cyan #00FFFF: no outline, no shading, no highlights, no door, no knobs. It's a placeholder: the app swaps it for the real oven. It stands right in front of the pet (to its right), close enough to touch, exactly the same size as the stand-in oven in the PULL sheet, and in the same place in all 4 poses. The same head size as in the walk sheet and the SIT sheet. It plays once, from pose 1 to pose 4.\nPose 1: standing up at the stand-in, sliding a small dark tray of raw, pale, paw-print biscuits into it: the tray held level at the middle of the stand-in's height, its far end overlapping the stand-in's left side. Pose 2: no tray (it's in), one front paw pushing against the stand-in's left side, shutting the door. Pose 3: sitting back on the ground, front paws together, looking at the stand-in expectantly. Pose 4: leaning in close, its nose almost touching the stand-in, eyes huge and impatient, tail swishing.\nThe paws and the tray may overlap the stand-in; draw nothing else on top of it.",
+          "references": [
+            "sit",
+            "bake",
+            "pull"
+          ]
+        },
+        {
+          "name": "oven_out",
+          "title": "Baking: out of the oven",
+          "set": "baking",
+          "prompt": "OVEN OUT: wearing the same small chef's hat as in the BAKE sheet, the pet takes the hot biscuits out, a little scared of the heat. Side view facing right. In every pose, draw a STAND-IN OVEN: a plain upright rectangle standing on the ground line, its top level with the pet's shoulders when it sits, about as wide as it is tall, filled with ONE flat solid color, pure cyan #00FFFF: no outline, no shading, no highlights, no door, no knobs. It's a placeholder: the app swaps it for the real oven. It stands right in front of the pet (to its right), exactly the same size and in the same place as the stand-in oven in the OVEN IN sheet, in all 4 poses. The same head size as in the walk sheet and the SIT sheet. It plays once, from pose 1 to pose 4.\nPose 1: leaning back away from the stand-in, squinting, one front paw raised to shield its face from a puff of hot white steam. Pose 2: reaching carefully toward the stand-in with one front paw, ears back, a cautious face, as if testing something hot. Pose 3: holding a small dark tray of golden-brown paw-print biscuits by its very edges with the tips of its paws, ears flat, eyes wide, mouth open in a \"hot, hot!\" face, little curls of steam rising from the biscuits. Pose 4: holding the tray a little away from its body and blowing on the biscuits, cheeks puffed out, eyes closed.\nThe paws may overlap the stand-in; draw nothing else on top of it.",
+          "references": [
+            "sit",
+            "bake",
+            "oven_in"
+          ]
+        },
+        {
+          "name": "serve",
+          "title": "Baking: serving you",
+          "set": "baking",
+          "prompt": "SERVE: wearing the same small chef's hat as in the BAKE sheet, the pet serves the viewer the biscuits. Front view, NOT facing right: it turns to face the viewer (a three-quarter view), sitting on the ground line. The same head size as in the SIT sheet. It plays once, from pose 1 to pose 4.\nPose 1: turned to the viewer, holding the tray of golden-brown paw-print biscuits from the BISCUITS sheet proudly in front of its chest. Pose 2: bending down, setting the tray down on the ground beside it, to the LEFT (as we look at it). Pose 3: sitting up again; the tray now lies on the ground to its left, drawn as a STAND-IN TRAY: a low, flat, wide rectangle on the ground line, about one and a half times as wide as the pet's head, filled with ONE flat solid color, pure cyan #00FFFF, with no outline, no shading and no biscuits (a placeholder: the app swaps it for the real tray). A proud smile. Pose 4: gesturing toward the stand-in tray with one front paw, inviting the viewer to take one, eyes bright. The stand-in tray is exactly the same size and in the same place as in pose 3.",
+          "references": [
+            "sit",
+            "bake",
+            "biscuits"
+          ]
+        },
+        {
+          "name": "chef_kiss",
+          "title": "Baking: chef's kiss",
+          "set": "baking",
+          "prompt": "CHEF'S KISS: wearing the same small chef's hat as in the BAKE sheet, the pet gives the classic chef's kiss. Front view, NOT facing right: it turns to face the viewer (a three-quarter view), sitting on the ground line. The same head size as in the SIT sheet. It plays once, from pose 1 to pose 4.\nPose 1: bringing one front paw up to its mouth, toes pinched together. Pose 2: kissing the paw, eyes closed, lips puckered. Pose 3: flinging the paw open and away toward the viewer, toes spread wide, one tiny sparkle beside it. Pose 4: chin up, eyes closed, a big satisfied smile, paw resting on its chest.\nNo text, no hearts, no tray.",
+          "references": [
+            "sit",
             "bake"
           ]
         },
@@ -374,6 +451,15 @@
           "title": "Walking towards you",
           "set": "screen",
           "prompt": "WALK DOWN: a looping 4-pose walk cycle seen from the FRONT. The pet walks toward the viewer, walking in place, looking at us. We see its face, chest and front paws.\nPose 1: left front paw forward. Pose 2: paws passing. Pose 3: right front paw forward. Pose 4: paws passing. Small head bob."
+        },
+        {
+          "name": "oven",
+          "title": "Baking: the oven",
+          "set": "retired",
+          "prompt": "BAKING, PART 2, THE OVEN: the same chef pet as in the BAKE sheet (the same small white chef's hat) and a small, cute toy-sized oven standing on the ground line right in front of it, to the right, close enough to touch. The oven is a little cube, its top level with the pet's shoulders when it sits, cream-colored, with a dark door that has a small window, and two little knobs on top. Sitting it is NOT drawn bigger: the same head size as in the walk sheet. This sheet does not loop: it plays once, from pose 1 to pose 4.\nKEEP IT COMPACT: the pet and the oven together are NO WIDER than the walking pet in the walk sheet. The oven is exactly the same size and in the same place in all 4 poses.\nPose 1: sitting up beside the oven, its door open (folded down), holding a small baking tray of raw, pale, round biscuits in its front paws, each biscuit with a little paw print pressed into it, about to slide the tray in. Pose 2: the tray is in and the door is closed; the oven window glows warm orange. The pet sits back, front paws together, looking at the oven expectantly. Pose 3: still waiting, leaning in close, its nose almost touching the glowing window, eyes huge and impatient, tail swishing. Pose 4: the door open again, the pet proudly holding the tray of baked golden-brown paw-print biscuits in front of its chest, little curls of steam rising from them, eyes closed in a big happy smile.\nNo text (no \"ding\"), no kitchen, no table: only the pet, its hat, the oven and the tray.",
+          "references": [
+            "bake"
+          ]
         }
       ]
     },
