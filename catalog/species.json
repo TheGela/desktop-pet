@@ -1,7 +1,7 @@
 {
   "_help": "Species and prompts for pets made in the app. The app uses the newest of its built-in copy and the one at its catalog URL (Info.plist DPCatalogURL), so species, prompts and the image model can change without an app update. Raise 'version' on every change; 'minAppVersion' keeps a catalog away from apps too old for it.",
-  "version": 6,
-  "minAppVersion": "1.11",
+  "version": 7,
+  "minAppVersion": "1.11.1",
   "image": {
     "models": [
       "gpt-image-2.6-sunburst",
@@ -40,7 +40,7 @@
         {
           "id": "moods",
           "title": "Moods",
-          "detail": "Purring when petted, grumpy, hungry, yawning, stretching, sitting like a loaf, washing, showing off its bottom, rolling on its back, making biscuits, asking for attention, bonking the screen till it cracks"
+          "detail": "Purring when petted, grumpy, hungry, yawning, stretching, sitting like a loaf, washing, coughing up a hairball (nothing comes out), showing off its bottom, rolling on its back, making biscuits, asking for attention, bonking the screen till it cracks"
         },
         {
           "id": "play",
@@ -151,7 +151,7 @@
           "name": "clean1",
           "title": "Washing its bottom",
           "set": "moods",
-          "prompt": "CLEAN 1, WASHING ITS BOTTOM: the classic, slightly silly way a cat washes its rear end. Side view facing right: it sits on its bottom with one back leg kicked straight up in the air beside its head, and bends its head down to wash the fur under its tail and along that leg. Cute and funny, never crude: the raised leg and the tail hide everything, nothing is shown in detail. Sitting it is NOT drawn bigger: same head size as in the walk sheet.\nPose 1: sitting, the near back leg swung straight up, head turning down toward its tummy. Pose 2: head down low between its legs, licking, eyes closed, the tip of the tongue showing. Pose 3: head a little further along the raised leg, still licking, ears relaxed. Pose 4: frozen mid-wash with the leg still up, looking straight out at the viewer with wide eyes and the tongue still out, caught in the act."
+          "prompt": "CLEAN 1, WASHING ITS BOTTOM: the classic, slightly silly way a cat washes its rear end. Side view facing right: it sits on its bottom with one back leg kicked straight up in the air beside its head, and bends its head down to wash the fur under its tail and along that leg. Cute and funny, never crude: the raised leg and the tail hide everything, nothing is shown in detail. The legs: the raised leg is a BACK leg, growing out of the hip at the back of the body next to the tail, never out of the shoulder; the front legs stand straight down under the chest with the front paws flat on the ground and no pads showing; only the raised back foot shows its pads, in the pet's own pad color, the same as on its other sheets. Exactly four legs, each paw clearly joined to its own leg. Sitting it is NOT drawn bigger: same head size as in the walk sheet.\nPose 1: sitting, the near back leg swung straight up, head turning down toward its tummy. Pose 2: head down low between its legs, licking, eyes closed, the tip of the tongue showing. Pose 3: head a little further along the raised leg, still licking, ears relaxed. Pose 4: frozen mid-wash with the leg still up, looking straight out at the viewer with wide eyes and the tongue still out, caught in the act."
         },
         {
           "name": "clean2",
@@ -164,6 +164,12 @@
           "title": "Washing its paws",
           "set": "moods",
           "prompt": "CLEAN 3, WASHING ITS PAWS: sitting up tall, side view facing right, head bowed down to one front paw that it holds up in front of its chest, licking the pink paw pads and between the toes with long strokes of the tongue. Eyes closed, ears relaxed, tail lying along the ground behind it. It only washes the paw: it does not wipe its face. Sitting it is NOT drawn bigger: same head size as in the walk sheet.\nPose 1: sitting tall, the near front paw lifted up to its chin, head bowing down to it. Pose 2: licking the paw pads, tongue out, eyes closed. Pose 3: head tilted, licking between the toes, the toes spread a little. Pose 4: a short pause, the tongue tip showing, the paw still held up, ready to lick again."
+        },
+        {
+          "name": "hairball",
+          "title": "Hairball (the ick)",
+          "set": "moods",
+          "prompt": "HAIRBALL, \"THE ICK\": a funny cartoon moment, the classic cat trying to cough up a hairball, and NOTHING comes out. Side view facing right, on all four paws on the ground line, like the walk sheet. The same head size as in the walk sheet in every pose: crouching makes it lower, never bigger. This sheet does not loop: the app plays the poses in its own rhythm (poses 1 and 2 back and forth a few times, then 3, then 4).\nPose 1, HUNCH: crouched low on all four paws, legs bent, elbows out, shoulders hunched up, head lowered and pulled in toward its chest, belly tucked up, mouth shut, eyes half closed in a queasy, worried look, ears turned out to the sides, tail low.\nPose 2, HEAVE: the same crouch, but its back pulls up into a round hump as its belly squeezes in, the neck pushes forward and down, the mouth is half open, the eyes are wide open in alarm.\nPose 3, THE ICK (the funniest pose, like the famous gagging-cat meme): the neck stretched out as far forward and low as it goes, the head level with its shoulders, the mouth open WIDE, the pink tongue sticking far out and curling down, the eyes huge, round and bulging with tiny pupils, the ears pressed flat back, the hump still in its back, the tail stiff. The mouth is empty: nothing in it, nothing coming out.\nPose 4, NOTHING: standing up again normally on all four paws, as tall as in the walk sheet, mouth shut, just the tip of its tongue licking its nose, eyes half closed with a smug, unbothered look, as if nothing happened.\nNo hairball, no drool, no drops, no puddle, no motion lines and no \"hack\" text: only the pet on the flat magenta background."
         },
         {
           "name": "bottom",
